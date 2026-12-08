@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 2: Thông tin trong môi trường số – Tin học 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <!-- STICKY TOP BAR -->
+  <header class="top-nav" id="top-nav">
+    <div class="top-nav-inner">
+      <div class="brand-group">
+        <span class="subject-tag">TIN HỌC 8 • CHỦ ĐỀ 2</span>
+        <div class="brand-title-wrap">
+          <p class="brand-title">Bài 2: Thông tin trong môi trường số</p>
+          <p class="brand-sub">Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin</p>
+        </div>
+      </div>
+
+      <div class="progress-center" aria-label="Tiến độ hoàn thành bài học">
+        <div class="progress-meta">
+          <span id="progress-label">Tiến trình khám phá</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <span class="xp-pill" id="xp-pill" title="Điểm kinh nghiệm học tập">★ <span id="xp-value">0</span> XP</span>
+
+        <div class="font-controls" role="group" aria-label="Cỡ chữ trình chiếu">
+          <button type="button" class="font-btn" id="btn-font-down" title="Giảm cỡ chữ">A-</button>
+          <span class="font-scale-label" id="font-scale-label">100%</span>
+          <button type="button" class="font-btn" id="btn-font-up" title="Tăng cỡ chữ">A+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Quick-Jump Mission Strip -->
+    <nav class="mobile-mission-strip" id="mobile-mission-strip" aria-label="Điều hướng nhanh nhiệm vụ"></nav>
+  </header>
+
+  <div class="page-shell">
+    <!-- LEFT FLOATING MISSION OUTLINE -->
+    <aside class="mission-rail" aria-label="Mục lục hành trình học tập">
+      <div class="rail-heading">Lộ trình học tập</div>
+      <ul class="rail-list" id="rail-list"></ul>
+      <div class="rail-footer">
+        <div class="rail-stat">Nhiệm vụ hoàn thành: <strong id="rail-done-count">0/6</strong></div>
+        <div class="rail-stat">Điểm tích luỹ: <strong id="rail-xp-count">0 XP</strong></div>
+      </div>
+    </aside>
+
+    <!-- MAIN VERTICAL SCROLL LEARNING PATH -->
+    <main class="main-content" id="main-content">
+      <!-- =====================================================
+           KHU VỰC 0: MỞ ĐẦU & CÔ TRỢ LÝ TIN HỌC
+           ===================================================== -->
+      <section class="learning-zone zone-hero" id="zone-0" data-mission="zone-0">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-kicker">CHỦ ĐỀ 2: TỔ CHỨC LƯU TRỮ, TÌM KIẾM VÀ TRAO ĐỔI THÔNG TIN</span>
+            <h1 class="hero-title">BÀI 2: THÔNG TIN TRONG MÔI TRƯỜNG SỐ</h1>
+
+            <div class="objectives-box">
+              <h3>Sau hành trình này, em sẽ làm được:</h3>
+              <ul class="objectives-list">
+                <li>Nêu được các đặc điểm nổi bật của <span class="kw">thông tin số</span>: đa dạng, được thu thập ngày càng nhanh và nhiều, lưu trữ dung lượng khổng lồ, có tính bản quyền, độ tin cậy rất khác nhau, có công cụ xử lí hiệu quả.</li>
+                <li>Trình bày được tầm quan trọng của việc khai thác <span class="kw">nguồn thông tin đáng tin cậy</span> và nêu được ví dụ minh hoạ.</li>
+              </ul>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#zone-1" class="btn btn-primary" id="btn-start-mission1">Bắt đầu khám phá Nhiệm vụ 1 ↓</a>
+              <span class="kw">Dãy bit</span>
+              <span class="kw">Thông tin số</span>
+              <span class="kw">Nguồn tin đáng tin cậy</span>
+            </div>
+          </div>
+
+          <div class="hero-visual-card" id="sim-hero-globe" aria-label="Hoạt ảnh minh hoạ số hoá thông tin thành dãy bit"></div>
+        </div>
+
+        <!-- Cô trợ lý Tin học (Không dùng avatar/nhân vật, hiển thị văn bản) -->
+        <div class="assistant-bar" role="region" aria-label="Lời dẫn của Cô trợ lý Tin học">
+          <div class="assistant-text-col">
+            <div class="assistant-label-row">
+              <span class="assistant-badge">Cô trợ lý Tin học</span>
+            </div>
+            <p class="assistant-quote" id="assistant-quote"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           KHU VỰC 1 (NHIỆM VỤ 1): TỪ ẢNH GIẤY ĐẾN ẢNH SỐ
+           ===================================================== -->
+      <section class="learning-zone zone-1 reveal-ready" id="zone-1" data-mission="zone-1">
+        <div class="zone-header">
+          <div class="zone-title-block">
+            <span class="zone-pill pill-blue">NHIỆM VỤ 1 • HOẠT ĐỘNG 1 &amp; MỤC 1A</span>
+            <h2>Từ ảnh giấy đến ảnh số: Phép màu của dãy bit</h2>
+            <p class="zone-subtitle">Khám phá tình huống Khoa gửi ảnh ruộng bậc thang cho An và tìm hiểu bản chất của thông tin số.</p>
+          </div>
+        </div>
+
+        <div class="tier-stack">
+          <!-- Tầng 1: Interactive Storyboard (Hình 2.1 + 3 câu hỏi Hoạt động 1) -->
+          <div class="storyboard-grid">
+            <div class="panel">
+              <h3 class="panel-title">Hoạt động 1: Ảnh in và ảnh số (Hình 2.1)</h3>
+              <p>Trong tập ảnh cũ, Khoa thấy bức ảnh ruộng bậc thang. Để chia sẻ ảnh với An mà không cần phải đến nhà bạn, Khoa đã dùng điện thoại thông minh chụp lại bức ảnh và gửi cho An qua thư điện tử.</p>
+              <div class="sim-stage" id="sim-h21-mount"></div>
+              <div class="sim-controls">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-h21-send">Chụp &amp; Gửi</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-h21-reset">Làm lại</button>
+              </div>
+              <div class="sim-status-banner" id="h21-status">Trạng thái: Ảnh giấy đang nằm trên bàn Khoa. Nhấn "Chụp &amp; Gửi" để quan sát.</div>
+            </div>
+
+            <div class="panel" id="act-1a-mount">
+              <h3 class="panel-title">Giải mã 3 câu hỏi khám phá</h3>
+              <!-- Populated by js/interactions.js -->
+            </div>
+          </div>
+
+          <!-- Tầng 2: Comparison Strip + Khái niệm & Phòng thí nghiệm mã hoá bit -->
+          <div class="comparison-strip">
+            <div class="compare-card is-paper">
+              <h4>Ảnh trên giấy (Thông tin truyền thống)</h4>
+              <p>Tạo ra tốn vật liệu giấy, mực in. Khi đưa bức ảnh giấy trực tiếp cho người khác, em sẽ <strong>không còn giữ bản ảnh gốc</strong> đó trong tay nữa.</p>
+            </div>
+            <div class="compare-card is-digital">
+              <h4>Ảnh số (Thông tin số)</h4>
+              <p>Tạo ra <strong>không tốn vật liệu</strong>. Khi gửi ảnh cho An qua thư điện tử, Khoa <strong>không bị mất đi</strong> bức ảnh đã chụp trên điện thoại.</p>
+            </div>
+          </div>
+
+          <div class="definition-lab-grid">
+            <div class="panel panel-soft-blue" id="act-1b-mount">
+              <h3 class="panel-title">Hoạt động 1B: Hoàn thiện định nghĩa Thông tin số</h3>
+              <p>Kéo hoặc bấm chọn các từ khoá rồi đặt vào đúng 3 ô trống để chốt khái niệm chuẩn SGK:</p>
+              <!-- Populated by js/interactions.js -->
+            </div>
+
+            <div class="panel">
+              <h3 class="panel-title">Phòng thí nghiệm nhỏ: Mã hoá thành dãy bit</h3>
+              <p>Mọi thông tin khi đưa vào thiết bị số đều được chuyển thành chuỗi các số <span class="kw">0</span> và <span class="kw">1</span>:</p>
+              <div id="sim-bit-lab-mount"></div>
+            </div>
+          </div>
+
+          <!-- Tầng 3: Hai đặc điểm cốt lõi + Mô phỏng lan truyền & thử nghiệm xoá -->
+          <div class="panel">
+            <h3 class="panel-title">Hai đặc điểm cốt lõi &amp; Mô phỏng lan truyền thông tin số</h3>
+            <div class="comparison-strip" style="margin-bottom: 16px;">
+              <div class="compare-card">
+                <h4>1. Truy cập từ xa qua Internet</h4>
+                <p>An có thể vào hộp thư điện tử để nhận ảnh mà không cần gặp trực tiếp Khoa, lưu về thiết bị, chỉnh sửa và tiếp tục chia sẻ. Điều kiện là <strong>được người quản lí thông tin đó cho phép</strong>.</p>
+              </div>
+              <div class="compare-card">
+                <h4>2. Dễ nhân bản, lan truyền – Khó xoá bỏ hoàn toàn</h4>
+                <p>Thông tin số có thể lan truyền tự động do nhiều thiết bị được <span class="kw">đồng bộ</span> với nhau. Điều này khiến ta khó biết thiết bị nào đã nhận hoặc thông tin sẽ lan rộng đến mức nào.</p>
+              </div>
+            </div>
+            <div class="sim-stage" id="sim-viral-mount"></div>
+            <div class="sim-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-viral-sync">Chia sẻ &amp; Đồng bộ</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-viral-delete" disabled>Xoá ảnh trên điện thoại của tôi</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-viral-reset">Làm lại (Reset)</button>
+            </div>
+            <div class="sim-status-banner" id="viral-status">Bấm "Chia sẻ &amp; Đồng bộ" để quan sát tốc độ nhân bản trên các thiết bị.</div>
+          </div>
+        </div>
+
+        <aside class="dyk-box" id="dyk-zone-1"></aside>
+      </section>
+
+      <!-- =====================================================
+           KHU VỰC 2 (NHIỆM VỤ 2): THÔNG TIN SỐ TRONG ĐỜI SỐNG XÃ HỘI
+           ===================================================== -->
+      <section class="learning-zone zone-2 reveal-ready" id="zone-2" data-mission="zone-2">
+        <div class="zone-header">
+          <div class="zone-title-block">
+            <span class="zone-pill pill-purple">NHIỆM VỤ 2 • HOẠT ĐỘNG 2 &amp; MỤC 1B</span>
+            <h2>Hành trình thông tin số trên mạng xã hội</h2>
+            <p class="zone-subtitle">Trải nghiệm ghép ảnh, thiết lập quyền truy cập và khám phá 5 đặc điểm của thông tin số trong xã hội.</p>
+          </div>
+        </div>
+
+        <div class="social-explorer-grid">
+          <!-- Social Post Simulator (Hình 2.2) -->
+          <div class="social-post-card">
+            <div class="social-post-head">
+              <div>
+                <strong>Hoạt động 2: Mô phỏng Hình 2.2</strong>
+                <div style="font-size: var(--text-xs); color: var(--ink-500);">An chỉnh sửa ảnh &amp; đăng lên mạng xã hội</div>
+              </div>
+              <span class="zone-pill pill-purple" style="margin-bottom:0;" id="social-privacy-badge">Chưa đăng</span>
+            </div>
+            <div style="padding: 16px;">
+              <p style="font-size: var(--text-sm);">Khoa gửi cho An bức ảnh ruộng bậc thang qua thư điện tử. Nhận được, An chỉnh sửa lại ảnh cho đẹp hơn và sử dụng nó làm nền cho ảnh của mình rồi đưa lên trang cá nhân trên mạng xã hội.</p>
+              <div id="sim-social-mount"></div>
+            </div>
+          </div>
+
+          <!-- Hoạt động 2A: 3 câu hỏi khám phá -->
+          <div class="panel" id="act-2a-mount">
+            <h3 class="panel-title">Trả lời nhanh Hoạt động 2</h3>
+          </div>
+        </div>
+
+        <!-- Asymmetric Bento Grid: 5 đặc điểm SGK Mục 1b -->
+        <h3 style="font-size: var(--text-xl); margin-bottom: 14px; color: var(--ink-900);">5 đặc điểm của thông tin số trong xã hội</h3>
+        <div class="bento-grid" id="bento-features-mount"></div>
+
+        <!-- Checkpoint 1 (SGK trang 12) -->
+        <div class="checkpoint-banner" id="checkpoint-2b-mount"></div>
+
+        <aside class="dyk-box" id="dyk-zone-2"></aside>
+      </section>
+
+      <!-- =====================================================
+           KHU VỰC 3 (NHIỆM VỤ 3): NHẬN DIỆN TIN GIẢ & GIÁ TRỊ SỰ THẬT
+           ===================================================== -->
+      <section class="learning-zone zone-3 reveal-ready" id="zone-3" data-mission="zone-3">
+        <div class="zone-header">
+          <div class="zone-title-block">
+            <span class="zone-pill pill-orange">NHIỆM VỤ 3 • HOẠT ĐỘNG 3 &amp; MỤC 2 (PHẦN ĐẦU)</span>
+            <h2>Nhận diện tin giả &amp; Giá trị của sự thật</h2>
+            <p class="zone-subtitle">Soi bản tin giả (Hình 2.3), phân loại 3 dạng thông tin không đáng tin cậy và thử nghiệm Ngã rẽ quyết định.</p>
+          </div>
+        </div>
+
+        <!-- Phần 1: Interactive Newsfeed + Bảng ghim Hoạt động 3A -->
+        <div class="newsfeed-layout">
+          <div class="panel">
+            <h3 class="panel-title">Hoạt động 3: Bảng tin điện tử – Soi tin giả (Hình 2.3)</h3>
+            <div id="sim-h23-mount" style="margin-bottom: 14px;"></div>
+            <div id="act-3a-cards-mount"></div>
+          </div>
+
+          <div class="panel panel-soft-blue" id="act-3a-pinboard-mount">
+            <h3 class="panel-title">Bảng ghim chia sẻ nhanh</h3>
+            <p style="font-size: var(--text-sm);">Trả lời câu hỏi Hoạt động 3: Kể lại một nội dung tin giả em biết trên mạng, tác hại nếu tin vào điều đó và cách nhận biết.</p>
+            <div id="pinboard-form-wrap"></div>
+          </div>
+        </div>
+
+        <!-- Phần 2: 3 dạng thông tin không đáng tin cậy + Phân loại -->
+        <h3 style="font-size: var(--text-xl); margin-bottom: 12px; color: var(--ink-900);">3 dạng thông tin không đáng tin cậy trên Internet</h3>
+        <div class="warning-3col">
+          <div class="compare-card" style="border-top: 5px solid var(--red-600); background: var(--red-50);">
+            <h4>1. Thông tin lừa dối</h4>
+            <p>Thông tin không trung thực, mang tính chất lừa dối người đọc.</p>
+          </div>
+          <div class="compare-card" style="border-top: 5px solid var(--orange-500); background: var(--orange-50);">
+            <h4>2. Thông tin đồn thổi</h4>
+            <p>Thông tin đồn thổi → dẫn em đến <strong>kết luận thiếu căn cứ</strong>.</p>
+          </div>
+          <div class="compare-card" style="border-top: 5px solid var(--amber-500); background: var(--amber-50);">
+            <h4>3. Thiếu kiểm chứng</h4>
+            <p>Thông tin thiếu kiểm chứng → dẫn em đến <strong>quyết định sai lầm</strong>.</p>
+          </div>
+        </div>
+        <p style="font-size: var(--text-sm); color: var(--ink-700); margin-bottom: 16px;"><em>Lưu ý SGK:</em> Thông tin không đáng tin cậy có giá trị sử dụng thấp, thậm chí không sử dụng được.</p>
+
+        <div class="panel" id="act-3b-mount" style="margin-bottom: 28px;">
+          <h3 class="panel-title">Thử thách phân loại: Đưa 3 mẩu tin vào đúng giỏ</h3>
+        </div>
+
+        <!-- Phần 3: Ngã rẽ quyết định -->
+        <div class="panel">
+          <h3 class="panel-title">Sơ đồ phân nhánh "Ngã rẽ quyết định": Tầm quan trọng của thông tin đáng tin cậy</h3>
+          <p>Thông tin đáng tin cậy giúp em <strong>đưa ra kết luận đúng, quyết định hành động đúng và giải quyết được các vấn đề đặt ra</strong>. Ví dụ SGK: Nếu không biết khai thác nguồn thông tin đáng tin cậy mà tin vào những quảng cáo quá mức, em có thể <strong>tiêu tiền một cách lãng phí</strong>. Hãy bấm thử cả hai nhánh dưới đây:</p>
+          <div id="sim-decision-mount"></div>
+        </div>
+
+        <aside class="dyk-box" id="dyk-zone-3"></aside>
+      </section>
+
+      <!-- =====================================================
+           KHU VỰC 4 (NHIỆM VỤ 4): PHÒNG THÍ NGHIỆM "BỘ LỌC 4 BƯỚC"
+           ===================================================== -->
+      <section class="learning-zone zone-4 reveal-ready" id="zone-4" data-mission="zone-4">
+        <div class="zone-header">
+          <div class="zone-title-block">
+            <span class="zone-pill pill-green">NHIỆM VỤ 4 • MỤC 2 (PHẦN SAU)</span>
+            <h2>Phòng thí nghiệm "Bộ lọc 4 bước" kiểm chứng thông tin</h2>
+            <p class="zone-subtitle">Khám phá từng tiêu chí xác định độ tin cậy và hoàn thành thử thách vi mô tại cả 4 trạm lọc.</p>
+          </div>
+          <span class="zone-pill pill-teal" id="stepper-progress-badge">Hoàn thành: 0 / 4 trạm</span>
+        </div>
+
+        <div class="stepper-lab">
+          <div class="stepper-rail" id="stepper-rail-mount" role="tablist" aria-label="4 trạm bộ lọc kiểm chứng"></div>
+          <div class="panel" id="stepper-workspace-mount"></div>
+        </div>
+
+        <aside class="dyk-box" id="dyk-zone-4"></aside>
+      </section>
+
+      <!-- =====================================================
+           KHU VỰC 5 (NHIỆM VỤ 5): HỒ SƠ THÁM TỬ THÔNG TIN
+           ===================================================== -->
+      <section class="learning-zone zone-5 reveal-ready" id="zone-5" data-mission="zone-5">
+        <div class="zone-header">
+          <div class="zone-title-block">
+            <span class="zone-pill pill-blue">NHIỆM VỤ 5 • LUYỆN TẬP &amp; VẬN DỤNG (SGK TRANG 13)</span>
+            <h2>Thực chiến: Hồ sơ Thám tử Thông tin</h2>
+            <p class="zone-subtitle">Phân tích ứng dụng thu thập dữ liệu, kiểm chứng thông tin về nhân vật yêu thích và giải mã tin đồn.</p>
+          </div>
+        </div>
+
+        <div class="tab-bar no-print" role="tablist" aria-label="Chế độ thực hành">
+          <button type="button" class="tab-btn is-active" data-tab="tab-practice" role="tab" aria-selected="true">Tab 1: Luyện tập (Bảng phân tích ứng dụng)</button>
+          <button type="button" class="tab-btn" data-tab="tab-apply" role="tab" aria-selected="false">Tab 2: Vận dụng (Phiếu Thám tử)</button>
+        </div>
+
+        <!-- TAB 1: LUYỆN TẬP -->
+        <div class="tab-pane is-active" id="tab-practice">
+          <div class="panel panel-soft-blue" style="margin-bottom: 18px;">
+            <p style="margin-bottom: 6px;"><strong>Câu 1 (SGK tr. 13):</strong> Kể tên ba ứng dụng thu thập nhiều thông tin từ người sử dụng và trả lời: a) Tổ chức, cá nhân nào sở hữu các ứng dụng đó? b) Mỗi ứng dụng thu thập dạng thông tin nào?</p>
+            <p style="margin-bottom: 0;"><strong>Câu 2 (SGK tr. 13):</strong> Em hãy đánh giá độ tin cậy của thông tin được cung cấp từ ba ứng dụng ở Câu 1.</p>
+          </div>
+
+          <div id="sim-app-cloud-mount" style="margin-bottom: 18px;"></div>
+          <div id="practice-table-mount"></div>
+        </div>
+
+        <!-- TAB 2: VẬN DỤNG -->
+        <div class="tab-pane" id="tab-apply">
+          <div id="apply-dossier-mount"></div>
+        </div>
+
+        <aside class="dyk-box" id="dyk-zone-5"></aside>
+      </section>
+
+      <!-- =====================================================
+           KHU VỰC 6: TỔNG KẾT – BẢN ĐỒ TRI THỨC & CHIẾC KHIÊN
+           ===================================================== -->
+      <section class="learning-zone zone-6 reveal-ready" id="zone-6" data-mission="zone-6">
+        <div class="zone-header">
+          <div class="zone-title-block">
+            <span class="zone-pill pill-gold">KHU VỰC 6 • TỔNG KẾT BÀI HỌC</span>
+            <h2>Bản đồ tri thức &amp; Chiếc khiên thông tin</h2>
+            <p class="zone-subtitle">Hệ thống hoá toàn bộ kiến thức Bài 2 và lắp ghép chiếc khiên 4 bước kiểm chứng thông tin.</p>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="mindmap-wrap">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+              <div>
+                <h3 style="margin-bottom:2px;">Sơ đồ tư duy tương tác (Bấm vào từng nhánh để mở/thu)</h3>
+                <p style="margin:0; font-size: var(--text-sm); color: var(--ink-600);">Ôn tập toàn bộ 3 nhánh kiến thức cốt lõi của Bài 2.</p>
+              </div>
+              <div class="sim-controls">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-mindmap-expand">Mở rộng tất cả</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-mindmap-collapse">Thu gọn</button>
+              </div>
+            </div>
+            <div id="mindmap-mount"></div>
+          </div>
+
+          <div class="shield-game-grid" id="shield-game-mount"></div>
+
+          <div class="completion-banner" id="completion-banner">
+            <h3 style="color:#ffffff; font-size: var(--text-xl); margin-bottom: 8px;">Chúc mừng em đã hoàn thành Bài 2: Thông tin trong môi trường số!</h3>
+            <p id="completion-summary-text" style="margin-bottom: 14px; color: #e2e8f0;"></p>
+            <div class="sim-controls">
+              <button type="button" class="btn btn-amber" id="btn-restart-lesson">Ôn tập lại từ đầu</button>
+              <a href="#zone-0" class="btn btn-outline">Về đầu trang ↑</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dyk-box" id="dyk-zone-6"></aside>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts loaded sequentially for 100% file:// and Netlify compatibility -->
+  <script src="js/data.js"></script>
+  <script src="js/simulations.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
